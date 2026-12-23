@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muon lifetime and cosmic ray showers | Berhan Merha-Tsidk</title>
+<meta name="description" content="Project measuring the lifetime of the muon and detecting showers of muons produced by cosmic rays.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="name" href="index.html">Berhan Merha-Tsidk</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#looking-for">Looking for</a></li>
+        <li>
+          <details class="dd">
+            <summary>Research</summary>
+            <ul class="menu">
+              <li><a href="index.html#research">All projects</a></li>
+              <li><a href="jpsi.html">Calibrating muon momentum with J/&psi;</a></li>
+              <li><a href="muon-lifetime.html" aria-current="page">Muon lifetime and cosmic ray showers</a></li>
+              <li><a href="strange-particles.html">Strange particle lifetimes</a></li>
+              <li><a href="neutrino-oscillations.html">Neutrino oscillations</a></li>
+              <li><a href="muons.html">Atmospheric muons</a></li>
+            </ul>
+          </details>
+        </li>
+        <li><a href="index.html#presentations">Presentations and Outreach</a></li>
+        <li><a href="index.html#education">Education</a></li>
+        <li><a href="index.html#skills">Skills</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+        <!-- When you switch on an extra section, add a link for it here, e.g.: -->
+      </ul>
+    </nav>
+  </div>
+</header>
+<main>
+  <div class="hero compact">
+    <div class="wrap">
+      <p class="crumb"><a href="index.html#research">&larr; All projects</a></p>
+      <h1>Measuring the lifetime of the muon and detecting cosmic ray showers</h1>
+      <p class="meta"><span class="todo">[Month Year &ndash; Month Year]</span></p>
+    </div>
+  </div>
+  <div class="wrap article">
+
+    <dl class="sheet">
+      <dt>Dates</dt><dd><span class="todo">[Month Year &ndash; Month Year]</span></dd>
+      <dt>Tools</dt><dd><span class="todo">[Detector, software and languages you used]</span></dd>
+      <dt>Data</dt><dd><span class="todo">[What you measured, and how much data]</span></dd>
+      <dt>Output</dt><dd><span class="todo">[e.g. lab report, poster, presentation]</span></dd>
+      <dt>Code</dt><dd><span class="todo">[Link to a GitHub repository, or delete this row]</span></dd>
+    </dl>
+
+    <section>
+      <h2>Overview</h2>
+      <p><span class="todo">[Two or three sentences: what the project was, why it is interesting, and where it was done. For context, a muon has a mean lifetime of about 2.2 microseconds at rest, and cosmic rays can produce showers in which several muons arrive together.]</span></p>
+    </section>
+
+    <section>
+      <h2>Method</h2>
+      <ol class="steps">
+        <li><strong>Measuring the muon lifetime.</strong> <span class="todo">[Describe the set-up and how the lifetime was extracted from the data.]</span></li>
+        <li><strong>Detecting cosmic ray showers.</strong> <span class="todo">[Describe how you looked for muons arriving together.]</span></li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>Results</h2>
+      <p><span class="todo">[Your measured muon lifetime with its uncertainty, compared with the accepted value. Then what you found about the showers.]</span></p>
+    </section>
+
+    <figure class="plot" hidden data-template>
+      <img src="assets/your-lifetime-plot.png" alt="Describe the plot, for example: histogram of decay times with a fitted exponential curve.">
+      <figcaption>Add a plot (for example the decay-time histogram and fit), with axes and what it shows.</figcaption>
+    </figure>
+
+    <section>
+      <h2>What I learned</h2>
+      <p><span class="todo">[One or two sentences on what you learned from this project.]</span></p>
+    </section>
+
+    <section>
+      <h2>Links</h2>
+      <ul class="linkbtns">
+        <!-- Add buttons for your report or code, for example:
+        <li><a class="btn-lt" href="assets/your-report.pdf">Read the report (PDF)</a></li> -->
+      </ul>
+    </section>
+  </div>
+</main>
+<div class="wrap"><nav class="pager" aria-label="Other projects"><a href="jpsi.html"><span>Previous project</span>Calibrating muon momentum measurement using J/&psi; decays</a><a class="next" href="strange-particles.html"><span>Next project</span>Fitting the lifetimes of strange particles at the Tevatron</a></nav></div>
+<footer>
+  <div class="wrap">Berhan Merha-Tsidk, London and Oxford, UK. Last updated December 2026.</div>
+</footer>
+
+<script>
+/* Closes the Research menu when you click elsewhere or press Escape. The menu still works without JavaScript. */
+document.addEventListener('click',function(e){document.querySelectorAll('details.dd[open]').forEach(function(d){if(!d.contains(e.target))d.removeAttribute('open');});});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){document.querySelectorAll('details.dd[open]').forEach(function(d){d.removeAttribute('open');d.querySelector('summary').focus();});}});
+</script>
+</body>
+</html>
