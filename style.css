@@ -3,13 +3,11 @@
   --bg:#f8fafb; --panel:#eef2f5; --ink:#15212b; --muted:#566574;
   --accent:#0f6b6b; --rule:#d5dde4; --link:#0b5a8a;
   --lepton:#2a8a5f; --hadron:#3a6fb5;
-  --todo-bg:#fff3c4; --todo-ink:#5a4500;
 }
 @media (prefers-color-scheme: dark){
   :root{ --bg:#0f1820; --panel:#17232e; --ink:#e6edf3; --muted:#9db0bf;
          --accent:#4cc3c3; --rule:#2b3b49; --link:#7fc4ee;
-         --lepton:#4cc08f; --hadron:#6aa3e8;
-         --todo-bg:#4a3d10; --todo-ink:#ffe9a0; }
+         --lepton:#4cc08f; --hadron:#6aa3e8;}
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -182,11 +180,3 @@ ol.refs li::before{content:"[" counter(r) "]";position:absolute;left:0;color:var
 ol.refs li:target{background:var(--panel)}
 
 footer{border-top:1px solid var(--rule);padding:28px 0 48px;color:var(--muted);font-size:.92rem}
-
-/* placeholders and hidden templates */
-.todo{background:var(--todo-bg);color:var(--todo-ink);padding:0 3px;border-radius:2px}
-body.show-drafts [hidden]{display:block !important}
-body.show-drafts [data-template]{outline:2px dashed var(--todo-ink);outline-offset:6px}
-body.show-drafts [data-template]::before{content:"TEMPLATE: hidden on the live site. Fill it in, then delete its hidden attribute.";
-  display:block;font-size:.78rem;font-weight:700;color:var(--todo-ink);margin-bottom:8px}
-.pager{padding-bottom:32px}
