@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day-night cycle and atmospheric muons | Berhan Merha-Tsidk</title>
+<meta name="description" content="Team project measuring atmospheric muons with a MiniPix detector at different times of day, presented as a poster at Queen Mary University of London.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="name" href="index.html">Berhan Merha-Tsidk</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#looking-for">Looking for</a></li>
+        <li>
+          <details class="dd">
+            <summary>Research</summary>
+            <ul class="menu">
+              <li><a href="index.html#research">All projects</a></li>
+              <li><a href="jpsi.html">Calibrating muon momentum with J/&psi;</a></li>
+              <li><a href="strange-particles.html">Strange particle lifetimes</a></li>
+              <li><a href="neutrino-oscillations.html">Neutrino oscillations</a></li>
+              <li><a href="muons.html" aria-current="page">Atmospheric muons</a></li>
+            </ul>
+          </details>
+        </li>
+        <li><a href="index.html#presentations">Presentations and Outreach</a></li>
+        <li><a href="index.html#education">Education</a></li>
+        <li><a href="index.html#skills">Skills</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+        <!-- When you switch on an extra section, add a link for it here, e.g.: -->
+      </ul>
+    </nav>
+  </div>
+</header>
+<main>
+  <div class="hero compact">
+    <div class="wrap">
+      <p class="crumb"><a href="index.html#research">&larr; All projects</a></p>
+      <h1>The effect of the day-night cycle on atmospheric muons</h1>
+      <p class="meta">Team project &middot; November 2022 &ndash; April 2023</p>
+    </div>
+  </div>
+  <div class="wrap article">
+
+    <dl class="sheet">
+      <dt>Dates</dt><dd>November 2022 &ndash; April 2023</dd>
+      <dt>Team</dt><dd>Four people</dd>
+      <dt>Detector</dt><dd>MiniPix</dd>
+      <dt>Output</dt><dd>Poster presented at Queen Mary University of London</dd>
+    </dl>
+
+    <section>
+      <h2>Overview</h2>
+      <p>Cosmic rays hitting the upper atmosphere produce muons that reach the ground. Our hypothesis was that the barometric effect would change how many are detected through the day: warmer air expands, muons are created higher up, and more of them decay before reaching the detector. We expected fewer muons by day and more by night.</p>
+    </section>
+
+    <section>
+      <h2>Method</h2>
+      <ol class="steps">
+        <li><strong>Data at school.</strong> Our first measurements used an exposure time that was too long, so the MiniPix heated up and stopped recording muons. Temperature was not recorded, so the barometric effect could not be tested from these data.</li>
+        <li><strong>A full day of data.</strong> We then ran the MiniPix in a fixed location for half an hour in every hour for 24 hours, leaving out the periods around sunrise and sunset, and recorded temperature alongside the muon counts.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>Results</h2>
+      <p>Averaged over half-hour periods, we counted 34 muons at night and 36 by day. The daytime counts were more spread out, with a standard deviation of 8.25 compared with 7.01 at night. When we plotted counts against temperature, the muon count fell as temperature rose, consistent with the barometric effect. With a larger sample we would expect the night average to exceed the day average, but our data were too limited to say so conclusively.</p>
+
+      <figure class="plot">
+        <a href="assets/muon-poster.pdf"><img src="assets/muon-poster-preview.jpg" width="1819" height="1287" alt="The poster, titled The Effect of the Day-Night Cycle on Muons, with a diagram of cosmic ray showers, line charts of muon counts, and text sections on hypothesis, data at school and a full day of data."></a>
+        <figcaption>Our poster. Select it to open the full PDF.</figcaption>
+      </figure>
+    </section>
+
+    <section hidden data-template>
+      <h2>What I learned</h2>
+      <p>Add one or two sentences on what you learned from the detector overheating and how you changed the experiment.</p>
+    </section>
+
+    <section>
+      <h2>Links</h2>
+      <ul class="linkbtns">
+        <li><a class="btn-lt" href="assets/muon-poster.pdf">View the poster (PDF)</a></li>
+      </ul>
+    </section>
+  </div>
+</main>
+<div class="wrap"><nav class="pager" aria-label="Other projects"><a href="neutrino-oscillations.html"><span>Previous project</span>Summer report on neutrino oscillations</a><span></span></nav></div>
+<footer>
+  <div class="wrap">Berhan Merha-Tsidk, London and Oxford, UK. Last updated December 2026.</div>
+</footer>
+
+<script>
+/* Closes the Research menu when you click elsewhere or press Escape. The menu still works without JavaScript. */
+document.addEventListener('click',function(e){document.querySelectorAll('details.dd[open]').forEach(function(d){if(!d.contains(e.target))d.removeAttribute('open');});});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){document.querySelectorAll('details.dd[open]').forEach(function(d){d.removeAttribute('open');d.querySelector('summary').focus();});}});
+</script>
+</body>
+</html>

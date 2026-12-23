@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strange particle lifetimes at CDF | Berhan Merha-Tsidk</title>
+<meta name="description" content="Reconstructing K-short mesons and Lambda baryons from CDF proton-antiproton collision data and fitting their masses and lifetimes in MATLAB.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="name" href="index.html">Berhan Merha-Tsidk</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#looking-for">Looking for</a></li>
+        <li>
+          <details class="dd">
+            <summary>Research</summary>
+            <ul class="menu">
+              <li><a href="index.html#research">All projects</a></li>
+              <li><a href="jpsi.html">Calibrating muon momentum with J/&psi;</a></li>
+              <li><a href="strange-particles.html" aria-current="page">Strange particle lifetimes</a></li>
+              <li><a href="neutrino-oscillations.html">Neutrino oscillations</a></li>
+              <li><a href="muons.html">Atmospheric muons</a></li>
+            </ul>
+          </details>
+        </li>
+        <li><a href="index.html#presentations">Presentations and Outreach</a></li>
+        <li><a href="index.html#education">Education</a></li>
+        <li><a href="index.html#skills">Skills</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+        <!-- When you switch on an extra section, add a link for it here, e.g.: -->
+      </ul>
+    </nav>
+  </div>
+</header>
+<main>
+  <div class="hero compact">
+    <div class="wrap">
+      <p class="crumb"><a href="index.html#research">&larr; All projects</a></p>
+      <h1>Fitting the lifetimes of strange particles at the Tevatron</h1>
+      <p class="meta">Oxford physics lab project &middot; February &ndash; April 2026</p>
+    </div>
+  </div>
+  <div class="wrap article">
+
+    <dl class="sheet">
+      <dt>Dates</dt><dd>February &ndash; April 2026</dd>
+      <dt>Tools</dt><dd>MATLAB (object-oriented)</dd>
+      <dt>Data</dt><dd>Proton-antiproton collision tracks from the CDF experiment at the Tevatron</dd>
+      <dt>Results</dt><dd>Masses match world averages. Lifetimes within about 2&ndash;2.5 standard deviations of accepted values.</dd>
+      <dt>Code</dt><dd><a href="https://github.com/berhanm06/Fitting-the-lifetimes-of-strange-particles-at-the-CDF-experiment">GitHub repository</a></dd>
+    </dl>
+
+    <section>
+      <h2>Overview</h2>
+      <p>Strange particles such as the K-short meson (K<sup>0</sup><sub>S</sub>) and the Lambda baryon (&Lambda;<sup>0</sup>) are produced quickly in collisions but decay slowly for their mass. In this project I reconstructed both particles from the helical tracks of their charged decay products in CDF data, measured their masses, and then fitted their mean lifetimes.</p>
+      <p>The K-short is reconstructed from its decay to two oppositely charged pions, and the Lambda from its decay to a proton and a negative pion.</p>
+    </section>
+
+    <section>
+      <h2>Method</h2>
+      <ol class="steps">
+        <li><strong>Read the tracks.</strong> Classes for the CDF data file, events and tracks, each track described by its curvature, impact parameter, angles and position along the beamline.</li>
+        <li><strong>Model the helices.</strong> A <code>Helix</code> class finds each track's radius, centre and momentum, and whether two tracks intersect in the transverse plane.</li>
+        <li><strong>Build vertices.</strong> A <code>Vertex</code> class takes two helices and finds the decay point, the flight distance and the parent particle's mass using E&sup2; = p&sup2; + m&sup2;.</li>
+        <li><strong>Cut the background.</strong> Analysis classes for each particle remove tracks and vertices unlikely to come from a real decay, using transverse momentum, impact parameter and flight distance.</li>
+        <li><strong>Fit the lifetimes.</strong> Vertices in the mass peak are used, with background estimated from mass bands either side of it and subtracted. An exponential is fitted by scanning a chi-squared surface.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>Results</h2>
+      <figure class="plot">
+        <img src="assets/k0s-mass-histogram.png" width="840" height="630" alt="Histogram of reconstructed vertex mass from 0.4 to 0.6 GeV per c squared, with a narrow peak near 0.497 on a low, flat background.">
+        <figcaption>Reconstructed &pi;<sup>+</sup>&pi;<sup>&minus;</sup> vertex mass for the K-short, with tighter background cuts (minimum flight distance 8&nbsp;cm, minimum track impact parameter 1.2&nbsp;cm). Bins are 2&nbsp;MeV/c&sup2; wide. The peak sits at 0.496&ndash;0.498&nbsp;GeV/c&sup2;, matching the world average of 0.497614&nbsp;GeV/c&sup2;.</figcaption>
+      </figure>
+      <p>Tightening the cuts from the lab-script values (2&nbsp;cm and 0.3&nbsp;cm) gave a much cleaner peak, but removed many of the vertices at the peak.</p>
+
+      <div class="scroll">
+      <table class="results">
+        <caption>Measured values compared with accepted values</caption>
+        <thead><tr><th scope="col">Particle</th><th scope="col">Measured mass peak (GeV/c&sup2;)</th><th scope="col">World average mass (GeV/c&sup2;)</th><th scope="col">Measured lifetime (10<sup>&minus;10</sup>s)</th><th scope="col">Accepted lifetime (10<sup>&minus;10</sup>s)</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">K-short</th><td>0.496&ndash;0.498</td><td>0.497614</td><td>1.5<sup>+0.5</sup><sub>&minus;0.3</sup></td><td>0.8954 &plusmn; 0.0004</td></tr>
+          <tr><th scope="row">Lambda</th><td>1.116&ndash;1.118</td><td>1.115683</td><td>2.1 &plusmn; 0.2</td><td>2.63 &plusmn; 0.02</td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <p>The K-short lifetime came out about two standard deviations high and the Lambda about two and a half standard deviations low. Both errors have the same cause with opposite effects: background vertices that survive the cuts are mostly randomly paired tracks, which on average live shorter than a Lambda but longer than a K-short. The report suggests machine-learning background rejection, trained on background data, as the next step.</p>
+    </section>
+
+    <section>
+      <h2>Lambda mass and the lifetime fits</h2>
+      <figure class="plot">
+        <img src="assets/lambda-mass-histogram.png" width="840" height="630" alt="Histogram of reconstructed vertex mass from 1.0 to 1.2 GeV per c squared. There are no entries below about 1.078. A sharp peak near 1.117 rises above a broad, higher background.">
+        <figcaption>Reconstructed proton-pion vertex mass for the Lambda, using the lab-script cuts. Bins are 2&nbsp;MeV/c&sup2; wide. The peak sits at 1.116&ndash;1.118&nbsp;GeV/c&sup2;, close to the world average of 1.115683&nbsp;GeV/c&sup2;. There are no entries below about 1.078&nbsp;GeV/c&sup2;, the combined mass of a proton and a pion, because the Lambda cannot be lighter than its decay products.</figcaption>
+      </figure>
+      <p>For the lifetimes, I scanned the chi-squared of an exponential fit over its normalisation <var>A</var> and <var>c&tau;</var>, the mean decay length. The lowest point of each surface gives the fitted lifetime.</p>
+      <div class="plotpair">
+        <figure class="plot">
+          <img src="assets/k0s-lifetime-fit.png" width="840" height="630" alt="Three-dimensional surface of chi squared against A from 10 to 60 and c tau from 2 to 7 centimetres. The surface forms a smooth bowl with its lowest point near 92.">
+          <figcaption>K-short. The minimum is &chi;<sup>2</sup> &asymp; 92 for about 100 degrees of freedom, at <var>A</var> = 36 and <var>c&tau;</var> = 4.5&nbsp;cm, giving &tau; = 1.5<sup>+0.5</sup><sub>&minus;0.3</sub> &times; 10<sup>&minus;10</sup>&nbsp;s.</figcaption>
+        </figure>
+        <figure class="plot">
+          <img src="assets/lambda-lifetime-fit.png" width="602" height="451" alt="Three-dimensional surface of chi squared against A from 100 to 150 and c tau from 4 to 10 centimetres. The surface forms a shallow bowl with its lowest point near 140.">
+          <figcaption>Lambda. The minimum is &chi;<sup>2</sup> &asymp; 140 for a similar number of degrees of freedom, at <var>c&tau;</var> = 6.4&nbsp;cm, giving &tau; = (2.1 &plusmn; 0.2) &times; 10<sup>&minus;10</sup>&nbsp;s. This is a poorer fit than for the K-short.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section data-template>
+      <h2>What I learned</h2>
+      <p>This project really improved my skills using object-oriented programming in data analysis, as well as teaching me a lot of the important kinematic variables that are used to make cuts (e.g p<sub>T</sub>, d<sub>0</sub>). Looking back at the project, I would probably experiment more with my cuts rather than only altering the ones recommended by the lab script. I also attribute the width of the mass peak to alternate decay modes of the strange particles in the report, looking back, this is more likely to be due to finite detector measurement resolution.</p>
+    </section>
+
+    <section>
+      <h2>Links</h2>
+      <ul class="linkbtns">
+        <li><a class="btn-lt" href="assets/strange-particles-report.pdf">Read the report (PDF, 26 pages with code)</a></li>
+        <li><a class="btn-lt" href="https://github.com/berhanm06/Fitting-the-lifetimes-of-strange-particles-at-the-CDF-experiment">View the code on GitHub</a></li>
+      </ul>
+    </section>
+  </div>
+</main>
+<div class="wrap"><nav class="pager" aria-label="Other projects"><a href="jpsi.html"><span>Previous project</span>Calibrating muon momentum measurement using J/&psi; decays</a><a class="next" href="neutrino-oscillations.html"><span>Next project</span>Summer report on neutrino oscillations</a></nav></div>
+<footer>
+  <div class="wrap">Berhan Merha-Tsidk, London and Oxford, UK. Last updated December 2026.</div>
+</footer>
+
+<script>
+/* Closes the Research menu when you click elsewhere or press Escape. The menu still works without JavaScript. */
+document.addEventListener('click',function(e){document.querySelectorAll('details.dd[open]').forEach(function(d){if(!d.contains(e.target))d.removeAttribute('open');});});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){document.querySelectorAll('details.dd[open]').forEach(function(d){d.removeAttribute('open');d.querySelector('summary').focus();});}});
+</script>
+</body>
+</html>

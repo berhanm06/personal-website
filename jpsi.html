@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calibrating muon momentum with J/psi decays | Berhan Merha-Tsidk</title>
+<meta name="description" content="Ongoing project calibrating muon momentum measurement using simulated J/psi decays from PYTHIA and PHOTOS, to be fitted to CDF data.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="name" href="index.html">Berhan Merha-Tsidk</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#looking-for">Looking for</a></li>
+        <li>
+          <details class="dd">
+            <summary>Research</summary>
+            <ul class="menu">
+              <li><a href="index.html#research">All projects</a></li>
+              <li><a href="jpsi.html" aria-current="page">Calibrating muon momentum with J/&psi;</a></li>
+              <li><a href="strange-particles.html">Strange particle lifetimes</a></li>
+              <li><a href="neutrino-oscillations.html">Neutrino oscillations</a></li>
+              <li><a href="muons.html">Atmospheric muons</a></li>
+            </ul>
+          </details>
+        </li>
+        <li><a href="index.html#presentations">Presentations and Outreach</a></li>
+        <li><a href="index.html#education">Education</a></li>
+        <li><a href="index.html#skills">Skills</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+        <!-- When you switch on an extra section, add a link for it here, e.g.: -->
+      </ul>
+    </nav>
+  </div>
+</header>
+<main>
+  <div class="hero compact">
+    <div class="wrap">
+      <p class="crumb"><a href="index.html#research">&larr; All projects</a></p>
+      <h1>Calibrating muon momentum measurement using J/&psi; decays</h1>
+      <p class="meta">In progress &middot; October 2026 &ndash; June 2027</p>
+    </div>
+  </div>
+  <div class="wrap article">
+
+    <dl class="sheet">
+      <dt>Status</dt><dd>In progress</dd>
+      <dt>Dates</dt><dd>October 2026 &ndash; June 2027</dd>
+      <dt>Tools</dt><dd>Linux computing cluster, PYTHIA, PHOTOS, Python, C++</dd>
+      <dt>Data</dt><dd>Simulated J/&psi; decays; measured results from the CDF experiment</dd>
+      <dt>Code</dt><dd><a href="https://github.com/berhanm06/calibrating-muon-momentum-using-jpsi-decays-at-cdf">GitHub repository</a></dd>
+    </dl>
+
+    <section>
+      <h2>Overview</h2>
+      <p>In 2022 the Collider Detector at Fermilab (CDF) collaboration measured the mass of the W-boson from its decay into an electron or muon, and a neutrino <a href="#ref1">[1]</a>. The final result was notably much larger than what Standard Model predicts, with the highest precision recorded so far. In making this measurement, systematic errors in measuring muon momentum were corrected for using J/&psi; and upsilon mesons <a href="#ref2">[2]</a>.</p> 
+      <p>For this project I have been working with Prof. Chris Hays to correct muon momentum measurements, using decays of the J/&psi; meson into muon pairs. The J/&psi; has a very precisely known mass, so the mass reconstructed from the two muon momenta is a natural test of how well the detector measures momentum.</p>
+      <p>What we are introducing that's new in this project is the fact that muons can radiate photons as they are produced, which lowers the reconstructed mass, so the simulation must include this effect before it can be compared with data.</p>
+    </section>
+
+    <section>
+      <h2>Method</h2>
+      <ol class="steps">
+        <li><strong>Simulate the decays.</strong> Generate J/&psi; decays with PYTHIA on a Linux computing cluster.</li>
+        <li><strong>Add photon emission.</strong> Pass the simulated events through PHOTOS to model photons radiated from the resulting muons.</li>
+        <li class="planned"><strong>Compare with CDF.</strong> Fit the simulated results to the measured results from the CDF experiment. <em>Planned.</em></li>
+        <li class="planned"><strong>Maximum likelihood fit.</strong> Use a maximum likelihood fit to find systematic errors in the muon detection measurement. <em>Planned.</em></li>
+      </ol>
+    </section>
+
+    <figure class="plot" hidden data-template>
+      <img src="assets/your-jpsi-plot.png" alt="Describe the plot here, for example: histogram of the simulated dimuon mass near the J/psi peak.">
+      <figcaption>Add a plot from the project and describe it here, with axes and what it shows.</figcaption>
+    </figure>
+
+    <section data-template>
+      <h2>What I've learned so far</h2>
+      <p>So far this project has given me a real glimpse into how real particle physics research is done. I have been learning to use Linux over the past few months and have been performing the PHOTOS simulations on the shared Oxford Particle Physics Computing Cluster. I've been improving on my skills coding in Python and C++, and I've also been learning to use Git in the command line, as a way of recording and tracking my coding progress.</p>
+    </section>
+
+    <section>
+      <h2>Links</h2>
+      <ul class="linkbtns">
+        <li><a class="btn-lt" href="https://github.com/berhanm06/calibrating-muon-momentum-using-jpsi-decays-at-cdf">View the code on GitHub</a></li>
+      </ul>
+    </section>
+
+    <section id="references">
+      <h2>References</h2>
+      <ol class="refs">
+        <li id="ref1">CDF Collaboration, T. Aaltonen et al. &ldquo;High-precision measurement of the W boson mass with the CDF II detector.&rdquo; <em>Science</em> <strong>376</strong> (6589), 170&ndash;176 (2022). <a href="https://doi.org/10.1126/science.abk1781">doi:10.1126/science.abk1781</a></li>
+        <li id="ref2">CDF Collaboration. &ldquo;Supplementary materials for: High-precision measurement of the W boson mass with the CDF II detector.&rdquo; <em>Science</em> <strong>376</strong>, 170&ndash;176 (2022). <a href="https://www.science.org/action/downloadSupplement?doi=10.1126%2Fscience.abk1781&amp;file=science.abk1781_sm.pdf">Supplementary materials (PDF)</a></li>
+      </ol>
+    </section>	  
+
+	
+  </div>
+</main>
+<div class="wrap"><nav class="pager" aria-label="Other projects"><span></span><a class="next" href="strange-particles.html"><span>Next project</span>Fitting the lifetimes of strange particles at the Tevatron</a></nav></div>
+<footer>
+  <div class="wrap">Berhan Merha-Tsidk, London and Oxford, UK. Last updated December 2026.</div>
+</footer>
+
+<script>
+/* Closes the Research menu when you click elsewhere or press Escape. The menu still works without JavaScript. */
+document.addEventListener('click',function(e){document.querySelectorAll('details.dd[open]').forEach(function(d){if(!d.contains(e.target))d.removeAttribute('open');});});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){document.querySelectorAll('details.dd[open]').forEach(function(d){d.removeAttribute('open');d.querySelector('summary').focus();});}});
+</script>
+</body>
+</html>
