@@ -33,7 +33,6 @@
         <li><a href="index.html#education">Education</a></li>
         <li><a href="index.html#skills">Skills</a></li>
         <li><a href="index.html#contact">Contact</a></li>
-        <!-- When you switch on an extra section, add a link for it here, e.g.: -->
       </ul>
     </nav>
   </div>
@@ -43,51 +42,51 @@
     <div class="wrap">
       <p class="crumb"><a href="index.html#research">&larr; All projects</a></p>
       <h1>Measuring the lifetime of the muon and detecting cosmic ray showers</h1>
-      <p class="meta"><span class="todo">[Month Year &ndash; Month Year]</span></p>
+      <p class="meta"><span>December 2026</span></p>
     </div>
   </div>
   <div class="wrap article">
 
     <dl class="sheet">
-      <dt>Dates</dt><dd><span class="todo">[Month Year &ndash; Month Year]</span></dd>
-      <dt>Tools</dt><dd><span class="todo">[Detector, software and languages you used]</span></dd>
-      <dt>Data</dt><dd><span class="todo">[What you measured, and how much data]</span></dd>
-      <dt>Output</dt><dd><span class="todo">[e.g. lab report, poster, presentation]</span></dd>
-      <dt>Code</dt><dd><span class="todo">[Link to a GitHub repository, or delete this row]</span></dd>
+      <dt>Dates</dt><dd><span>December 2026</span></dd>
+      <dt>Tools</dt><dd><span>Plastic and water scintillators, PMTs, Oscilliscopes, Python (Jupyter Notebook)</span></dd>
+      <dt>Data</dt><dd><span></span></dd>
+      <dt>Results</dt><dd><span>Measured lifetimes agreed with the accepted value. Evidence for cosmic ray showers was found through a correlation between muon hits on scintillators at different sides of the room.</span></dd>
+      <dt>Code</dt><dd><span>I will add this as soon as I can!</span></dd>
     </dl>
 
     <section>
       <h2>Overview</h2>
-      <p><span class="todo">[Two or three sentences: what the project was, why it is interesting, and where it was done. For context, a muon has a mean lifetime of about 2.2 microseconds at rest, and cosmic rays can produce showers in which several muons arrive together.]</span></p>
+      <p><span>This project was done as a part of my third-year practical cource with my lab partner. For this course we spend two weeks taking results and doing our analysis. In our first week we got used to the equipment we were using and made our first measurement of the muon lifetime using plastic scintillators. The second week was more open ended: we and the other students doing this project decided to combine our data and look for proof of cosmic showers by measuring muons at different sides of the room we were in. By seeing if muon hits for both sides were correlated we could find further evidence for the existence of these showers.</span></p>
     </section>
 
     <section>
       <h2>Method</h2>
       <ol class="steps">
-        <li><strong>Measuring the muon lifetime.</strong> <span class="todo">[Describe the set-up and how the lifetime was extracted from the data.]</span></li>
-        <li><strong>Detecting cosmic ray showers.</strong> <span class="todo">[Describe how you looked for muons arriving together.]</span></li>
+        <li><strong>Measuring the muon lifetime using plastic scintillators.</strong> <span>With three plastic scintillators layered on top of each other, we could measure signals from muons hitting these scintillators. Using specially tweaked cuts, we isolated throughgoing muons from muons which decayed in the scintillator, from which we can figure out the lifetime using a maximum likelihood fit.</span></li>
+        <li><strong>Measuring the muon lifetime using a water scintillator.</strong> <span>With a plastic scintillator on top of a water scintillator, we performed the same analysis for muons decaying in a large water scintillator tank. Because we couldn't differentiate the signal from throughgoing muons, we added a background to our fit and found the lifetime using SciPy's curve fitting function.</span>
+        <li><strong>Detecting cosmic ray showers.</strong> <span>With scintillators spaced about 5m from each other (3 on one side, 2 on the other), we applied triggers to oscilloscope channels connected to each scintillator to record coincidences where muons hit the scintillators within a 20μs window of each other.</span></li>
       </ol>
     </section>
 
     <section>
       <h2>Results</h2>
-      <p><span class="todo">[Your measured muon lifetime with its uncertainty, compared with the accepted value. Then what you found about the showers.]</span></p>
+      <p><span>I obtained a measurement of 2.270±0.108 μs with the plastic scintillators and 2.072±0.112 μs with the water scintillator. Looking at a histogram of time differences between muon hits at different scintillators, a peak is found around 0s. This implied that the muon hits were correlated and gave evidence for the existence of muon showers.</span></p>
     </section>
 
     <figure class="plot" hidden data-template>
-      <img src="assets/your-lifetime-plot.png" alt="Describe the plot, for example: histogram of decay times with a fitted exponential curve.">
-      <figcaption>Add a plot (for example the decay-time histogram and fit), with axes and what it shows.</figcaption>
+      <p>I will add plots soon!</p>
     </figure>
 
     <section>
       <h2>What I learned</h2>
-      <p><span class="todo">[One or two sentences on what you learned from this project.]</span></p>
+      <p><span>This project was fun, as we got to adjust triggers and cuts more freely for the data analysis in this project, improving on my data analysis skills with strange particles. The open-endedness of the project was also enjoyable and it was nice to see we got an affirmative result!</span></p>
     </section>
 
     <section>
       <h2>Links</h2>
       <ul class="linkbtns">
-        <!-- Add buttons for your report or code, for example:
+        <!-- I will add my report I'm currently writing, and my code soon!
         <li><a class="btn-lt" href="assets/your-report.pdf">Read the report (PDF)</a></li> -->
       </ul>
     </section>
